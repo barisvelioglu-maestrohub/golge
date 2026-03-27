@@ -1,0 +1,8 @@
+/* Content script doesn't inject styles directly — all styles are in the shadow DOM */
+/* This file is intentionally minimal; it only sets the host container */
+#golge-extension-root {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="4" y1="6" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7c6bff"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="gh" x1="32" y1="10" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fcfaff"/>
+      <stop offset="60%" stop-color="#ede8f5"/>
+      <stop offset="100%" stop-color="#d5cce8"/>
+    </linearGradient>
+    <radialGradient id="hi" cx="35%" cy="30%" r="40%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="txt" x1="72" y1="20" x2="300" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f0eef8"/>
+      <stop offset="100%" stop-color="#c8c0e0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon bg — circle -->
+  <circle cx="32" cy="34" r="28" fill="url(#bg)"/>
+
+  <!-- Ghost -->
+  <path d="
+    M 15 38
+    C 15 25, 21 16, 32 16
+    C 43 16, 49 25, 49 38
+    L 49 50
+    Q 49 53, 46 51
+    Q 43 49, 41 52
+    Q 39 55, 36 52
+    Q 33 49, 32 52
+    Q 31 55, 28 52
+    Q 25 49, 23 52
+    Q 21 55, 18 52
+    Q 15 49, 15 51
+    Z
+  " fill="url(#gh)"/>
+  <path d="
+    M 15 38
+    C 15 25, 21 16, 32 16
+    C 43 16, 49 25, 49 38
+    L 49 50
+    Q 49 53, 46 51
+    Q 43 49, 41 52
+    Q 39 55, 36 52
+    Q 33 49, 32 52
+    Q 31 55, 28 52
+    Q 25 49, 23 52
+    Q 21 55, 18 52
+    Q 15 49, 15 51
+    Z
+  " fill="url(#hi)"/>
+
+  <!-- Eyes -->
+  <ellipse cx="27" cy="33" rx="3.5" ry="4" fill="#1a1040"/>
+  <circle cx="25.5" cy="31.5" r="1.2" fill="white" fill-opacity="0.5"/>
+  <ellipse cx="37" cy="33" rx="3.5" ry="4" fill="#1a1040"/>
+  <circle cx="35.5" cy="31.5" r="1.2" fill="white" fill-opacity="0.5"/>
+
+  <!-- Smile -->
+  <path d="M 29 39 Q 32 43 35 39" stroke="#1a1040" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Wordmark -->
+  <text x="72" y="47" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="url(#txt)">GOLGE</text>
+</svg>

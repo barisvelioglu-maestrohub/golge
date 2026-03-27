@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 340px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0c0c14;
+      color: #ececf1;
+    }
+
+    /* Header */
+    .header {
+      padding: 14px 20px;
+      border-bottom: 1px solid #1c1c2e;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header img { width: 28px; height: 28px; border-radius: 6px; }
+    .header h1 { font-size: 15px; font-weight: 800; letter-spacing: 2px; }
+    .header-actions { display: flex; gap: 4px; }
+    .icon-btn {
+      width: 32px; height: 32px; border-radius: 8px; border: none;
+      background: transparent; color: #56566a; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+    }
+    .icon-btn:hover { background: #1a1a28; color: #ececf1; }
+    .icon-btn svg { width: 18px; height: 18px; }
+
+    /* Mode tabs */
+    .tabs { display: flex; border-bottom: 1px solid #1c1c2e; }
+    .tab {
+      flex: 1; padding: 14px 8px; background: none; border: none;
+      border-bottom: 2px solid transparent; color: #56566a; font-size: 11px;
+      font-weight: 600; cursor: pointer; transition: all 0.15s;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .tab:hover { color: #8e8ea0; }
+    .tab.active { color: #ececf1; border-bottom-color: #635bff; background: rgba(255,255,255,0.02); }
+    .tab svg { width: 22px; height: 22px; }
+
+    /* Body */
+    .body { padding: 16px 20px; }
+    .field { margin-bottom: 14px; }
+    .label {
+      font-size: 10px; color: #56566a; text-transform: uppercase;
+      letter-spacing: 0.5px; margin-bottom: 6px; font-weight: 600;
+    }
+
+    /* Device row */
+    .device-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .device-icon { flex-shrink: 0; color: #56566a; }
+    .device-icon svg { width: 18px; height: 18px; }
+    select {
+      flex: 1; min-width: 0; padding: 7px 28px 7px 10px; background: #1a1a28;
+      border: 1px solid #1c1c2e; border-radius: 8px; color: #ececf1;
+      font-size: 12px; appearance: none; cursor: pointer; outline: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%2356566a' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center;
+      transition: border-color 0.15s;
+    }
+    select:focus { border-color: #635bff; }
+    select:disabled { opacity: 0.35; }
+
+    /* Toggle switch */
+    .toggle {
+      width: 36px; height: 20px; background: #1a1a28; border: 1.5px solid #2a2a40;
+      border-radius: 10px; cursor: pointer; position: relative; transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .toggle.on { background: #22c55e; border-color: #22c55e; }
+    .toggle::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 14px; height: 14px; background: white; border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    .toggle.on::after { transform: translateX(16px); }
+
+    /* Start button */
+    .start-btn {
+      width: 100%; padding: 12px; background: #ef4444; border: none; border-radius: 12px;
+      color: white; font-size: 14px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.15s; position: relative;
+    }
+    .start-btn:hover { background: #dc2626; box-shadow: 0 0 24px rgba(239,68,68,0.25); }
+    .start-btn:active { transform: scale(0.97); }
+    .start-btn svg { width: 16px; height: 16px; fill: white; }
+
+    /* Settings section */
+    .settings { display: none; padding: 16px 20px; border-top: 1px solid #1c1c2e; }
+    .settings.show { display: block; }
+    input[type="text"] {
+      width: 100%; padding: 7px 10px; background: #1a1a28; border: 1px solid #1c1c2e;
+      border-radius: 8px; color: #ececf1; font-size: 12px; outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus { border-color: #635bff; }
+    input[type="text"]::placeholder { color: #3b3b50; }
+
+    .btn {
+      width: 100%; padding: 8px; border: none; border-radius: 8px;
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: #635bff; color: white; margin-top: 8px; }
+    .btn-primary:hover { background: #7c75ff; }
+    .btn-secondary { background: #1a1a28; color: #8e8ea0; border: 1px solid #1c1c2e; margin-top: 6px; }
+    .btn-secondary:hover { background: #222234; color: #ececf1; }
+
+    .status {
+      margin-top: 8px; padding: 6px 10px; border-radius: 6px;
+      font-size: 11px; display: none;
+    }
+    .status.success { display: block; background: rgba(34,197,94,0.1); color: #22c55e; }
+    .status.error { display: block; background: rgba(239,68,68,0.1); color: #ef4444; }
+
+    .shortcut {
+      margin-top: 12px; padding: 10px; background: #13131e;
+      border-radius: 8px; border: 1px solid #1c1c2e;
+    }
+    .shortcut p { font-size: 11px; color: #56566a; }
+    kbd {
+      display: inline-block; padding: 1px 5px; background: #1a1a28;
+      border: 1px solid #2a2a40; border-radius: 3px; font-family: monospace;
+      font-size: 10px; color: #8e8ea0;
+    }
+
+    .footer {
+      padding: 10px 20px; border-top: 1px solid #1c1c2e; text-align: center;
+    }
+    .footer a { font-size: 11px; color: #635bff; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <img src="../icons/icon-48.svg" alt="">
+      <h1>GOLGE</h1>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="settingsToggle" title="Settings">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="closeBtn" title="Close">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mode tabs -->
+  <div class="tabs">
+    <button class="tab active" data-mode="screen-cam">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+        <circle cx="19" cy="20" r="2.5" fill="currentColor" stroke="none"/>
+      </svg>
+      Screen + Cam
+    </button>
+    <button class="tab" data-mode="screen">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M8 21h8M12 17v4"/>
+      </svg>
+      Screen
+    </button>
+    <button class="tab" data-mode="camera">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9.75a2.25 2.25 0 002.25-2.25V7.5a2.25 2.25 0 00-2.25-2.25H4.5A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
+      </svg>
+      Camera
+    </button>
+  </div>
+
+  <!-- Recording controls -->
+  <div class="body">
+    <!-- Camera device -->
+    <div class="device-row" id="camRow">
+      <div class="device-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9.75a2.25 2.25 0 002.25-2.25V7.5a2.25 2.25 0 00-2.25-2.25H4.5A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/>
+        </svg>
+      </div>
+      <select id="camSelect"><option>Loading cameras...</option></select>
+      <div class="toggle on" id="camToggle"></div>
+    </div>
+
+    <!-- Mic device -->
+    <div class="device-row">
+      <div class="device-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>
+        </svg>
+      </div>
+      <select id="micSelect"><option>Loading microphones...</option></select>
+      <div class="toggle on" id="micToggle"></div>
+    </div>
+
+    <!-- Start button -->
+    <button class="start-btn" id="startBtn">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+      Start recording
+    </button>
+  </div>
+
+  <!-- Settings (hidden by default) -->
+  <div class="settings" id="settingsPanel">
+    <div class="field">
+      <div class="label">Server URL</div>
+      <input type="text" id="serverUrl" placeholder="http://localhost:3000">
+    </div>
+    <button class="btn btn-primary" id="saveBtn">Save Settings</button>
+    <button class="btn btn-secondary" id="testBtn">Test Connection</button>
+    <div class="status" id="status"></div>
+    <div class="shortcut">
+      <p>Toggle recorder: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd></p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <a id="openApp" href="#">Open GOLGE Dashboard</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

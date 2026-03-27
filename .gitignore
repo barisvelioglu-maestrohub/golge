@@ -36,6 +36,18 @@ yarn-error.log*
 # vercel
 .vercel
 
+# golge
+/uploads/*
+!/uploads/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# images/assets not for repo
+*.png
+*.pdf
+/logo-small.svg
